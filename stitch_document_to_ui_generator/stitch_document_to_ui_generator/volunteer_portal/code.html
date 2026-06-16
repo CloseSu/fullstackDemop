@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Sanctuary - Volunteer Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#c8ecc1",
+                      "inverse-surface": "#31312b",
+                      "tertiary-fixed-dim": "#e7c268",
+                      "primary-container": "#87a982",
+                      "inverse-primary": "#add0a6",
+                      "on-primary-fixed": "#042107",
+                      "background": "#fcf9f0",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#f1eee5",
+                      "surface-container-low": "#f6f3ea",
+                      "primary": "#476644",
+                      "primary-fixed-dim": "#add0a6",
+                      "tertiary": "#765a05",
+                      "on-secondary-fixed": "#341000",
+                      "on-tertiary-fixed-variant": "#5a4400",
+                      "on-primary-container": "#203e20",
+                      "outline-variant": "#c3c8be",
+                      "on-secondary-container": "#783d1d",
+                      "on-tertiary-container": "#463400",
+                      "surface-container-high": "#ebe8df",
+                      "surface-variant": "#e5e2da",
+                      "error": "#ba1a1a",
+                      "on-background": "#1c1c17",
+                      "secondary-container": "#fdab82",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#703718",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed": "#ffdf96",
+                      "surface": "#fcf9f0",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#476644",
+                      "on-surface-variant": "#434840",
+                      "tertiary-container": "#be9c47",
+                      "outline": "#737970",
+                      "surface-dim": "#dddad1",
+                      "secondary-fixed-dim": "#ffb693",
+                      "on-surface": "#1c1c17",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-highest": "#e5e2da",
+                      "inverse-on-surface": "#f4f1e8",
+                      "on-primary-fixed-variant": "#304e2e",
+                      "secondary-fixed": "#ffdbcb",
+                      "on-tertiary-fixed": "#251a00",
+                      "surface-bright": "#fcf9f0",
+                      "secondary": "#8d4e2d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body": [
+                              "Manrope"
+                      ],
+                      "label": [
+                              "Manrope"
+                      ]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .glass-panel {
+            background: rgba(252, 249, 240, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #476644 0%, #87a982 100%);
+        }
+        .ambient-shadow {
+            box-shadow: 0 12px 40px 0 rgba(28, 28, 23, 0.05);
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body antialiased pb-24 selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation (Mobile Header) -->
+<header class="fixed top-0 w-full z-40 bg-surface/90 backdrop-blur-md pt-4 pb-4 px-6 md:hidden transition-colors flex justify-between items-center shadow-[0_4px_30px_rgb(0,0,0,0.02)]">
+<div>
+<h1 class="font-headline text-xl font-bold tracking-tight text-primary">The Sanctuary</h1>
+<p class="text-xs text-on-surface-variant">Volunteer Portal</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-primary hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-4 pb-12 max-w-md mx-auto">
+<!-- Welcome Section -->
+<section class="mb-8 relative rounded-xl overflow-hidden glass-panel p-6 ambient-shadow bg-surface-container-lowest">
+<div class="relative z-10">
+<h2 class="font-headline text-2xl font-bold tracking-tight text-on-surface mb-1">Hello, Sarah</h2>
+<p class="text-on-surface-variant text-sm mb-4">Your impact this month: <strong>12 hours</strong></p>
+<div class="flex gap-2">
+<span class="inline-flex items-center gap-1 px-3 py-1 bg-primary-container text-on-primary-container rounded-full text-xs font-semibold">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified">verified</span> Elite Volunteer
+                    </span>
+</div>
+</div>
+<!-- Decorative blur blob -->
+<div class="absolute -right-10 -bottom-10 w-32 h-32 bg-primary-fixed opacity-30 rounded-full blur-2xl pointer-events-none"></div>
+</section>
+<!-- Month Calendar Widget -->
+<section class="mb-8">
+<div class="flex justify-between items-center mb-4 px-2">
+<h3 class="font-headline text-lg font-bold text-on-surface">October Schedule</h3>
+<div class="flex gap-2">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="chevron_left">chevron_left</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-4 ambient-shadow">
+<!-- Days Header -->
+<div class="grid grid-cols-7 gap-1 text-center mb-2">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">S</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">M</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">T</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">W</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">T</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">F</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">S</span>
+</div>
+<!-- Calendar Grid (Conceptual) -->
+<div class="grid grid-cols-7 gap-y-3 gap-x-1 text-center text-sm">
+<!-- Blank days -->
+<div class="text-outline-variant py-2"></div>
+<div class="text-outline-variant py-2"></div>
+<!-- Days -->
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">1
+                        <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-error"></div>
+</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">2
+                        <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-secondary"></div>
+</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">3
+                        <div class="absolute bottom-1 left-1/2 -translate-x-1/2 flex gap-[2px]">
+<div class="w-1 h-1 rounded-full bg-primary"></div>
+</div>
+</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">4
+                        <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-error"></div>
+</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">5</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">6</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">7</div>
+<!-- Selected Day -->
+<div class="relative py-2 bg-primary text-on-primary font-bold rounded-full shadow-md shadow-primary/20 cursor-pointer">8</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">9
+                        <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-error"></div>
+</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">10</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">11
+                        <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-secondary"></div>
+</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">12</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">13</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">14</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">15
+                        <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary"></div>
+</div>
+<!-- Past days just regular text, future days might have dots -->
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">16</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">17</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">18</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">19</div>
+<div class="relative py-2 text-on-surface font-medium cursor-pointer">20</div>
+<!-- Truncated for brevity, normally full month -->
+</div>
+<!-- Legend -->
+<div class="flex justify-center gap-4 mt-6 pt-4 border-t-[0.5px] border-surface-variant/50">
+<div class="flex items-center gap-1.5 text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">
+<div class="w-2 h-2 rounded-full bg-error"></div> High Need
+                    </div>
+<div class="flex items-center gap-1.5 text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">
+<div class="w-2 h-2 rounded-full bg-secondary"></div> Mod Need
+                    </div>
+<div class="flex items-center gap-1.5 text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">
+<div class="w-2 h-2 rounded-full bg-primary"></div> Covered
+                    </div>
+</div>
+</div>
+</section>
+<!-- Selected Date Slide-up (Rendered inline for layout) -->
+<section class="bg-surface-container-lowest rounded-[2rem] p-6 ambient-shadow relative -mx-2">
+<!-- Pull handle indicator -->
+<div class="w-12 h-1.5 bg-surface-variant rounded-full mx-auto mb-6"></div>
+<div class="flex justify-between items-end mb-6">
+<div>
+<h3 class="font-headline text-2xl font-bold text-on-surface">Oct 8, Tue</h3>
+<p class="text-sm text-on-surface-variant mt-1">3 shifts available</p>
+</div>
+<div class="text-right">
+<span class="inline-block px-3 py-1 bg-error-container text-on-error-container rounded-full text-xs font-bold tracking-wide">HIGH NEED</span>
+</div>
+</div>
+<!-- Shift List -->
+<div class="space-y-4">
+<!-- Shift Card 1 -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col gap-3 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex justify-between items-start pl-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="cleaning_services">cleaning_services</span>
+<span class="font-headline font-bold text-on-surface">Morning Clean &amp; Prep</span>
+</div>
+<p class="text-xs text-on-surface-variant">08:00 AM - 11:00 AM</p>
+</div>
+<div class="text-right">
+<span class="text-sm font-bold text-on-surface">0/2</span>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wide">Filled</p>
+</div>
+</div>
+<div class="flex justify-between items-center pl-2 pt-2 border-t-[0.5px] border-surface-variant/50">
+<span class="text-xs text-on-surface-variant">Kennel Area A</span>
+<button class="px-4 py-1.5 bg-secondary text-on-secondary rounded-full text-sm font-bold shadow-sm shadow-secondary/20 active:scale-95 transition-transform">Sign Up</button>
+</div>
+</div>
+<!-- Shift Card 2 -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col gap-3 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="flex justify-between items-start pl-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-[16px] text-error" data-icon="directions_walk">directions_walk</span>
+<span class="font-headline font-bold text-on-surface">Midday Dog Walking</span>
+</div>
+<p class="text-xs text-on-surface-variant">12:00 PM - 14:00 PM</p>
+</div>
+<div class="text-right">
+<span class="text-sm font-bold text-error">1/4</span>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wide">Filled</p>
+</div>
+</div>
+<div class="flex justify-between items-center pl-2 pt-2 border-t-[0.5px] border-surface-variant/50">
+<span class="text-xs text-on-surface-variant">Requires basic training cert</span>
+<button class="px-4 py-1.5 bg-secondary text-on-secondary rounded-full text-sm font-bold shadow-sm shadow-secondary/20 active:scale-95 transition-transform">Sign Up</button>
+</div>
+</div>
+<!-- Shift Card 3 (User signed up) -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col gap-3 relative overflow-hidden border-[0.5px] border-primary/20">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex justify-between items-start pl-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="volunteer_activism">volunteer_activism</span>
+<span class="font-headline font-bold text-on-surface">Socialization Hour</span>
+</div>
+<p class="text-xs text-on-surface-variant">15:00 PM - 17:00 PM</p>
+</div>
+<div class="text-right flex flex-col items-end">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<div class="flex justify-between items-center pl-2 pt-2 border-t-[0.5px] border-surface-variant/50">
+<span class="text-xs text-primary font-semibold">You are scheduled</span>
+<button class="text-xs text-on-surface-variant hover:text-error transition-colors underline decoration-on-surface-variant/30">Cancel</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-stone-50/90 dark:bg-stone-900/90 backdrop-blur-lg fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 rounded-t-[2rem] pb-4 pt-2 shadow-[0_-8px_30px_rgb(0,0,0,0.04)]">
+<!-- Inactive: Home -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 active:bg-stone-100 dark:active:bg-stone-800 rounded-full transition-all duration-300" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-icon="home_heart">home</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest">Home</span>
+</a>
+<!-- Active: Schedule -->
+<a class="flex flex-col items-center justify-center bg-emerald-700 text-white rounded-full w-12 h-12 -mt-6 shadow-lg shadow-emerald-700/20 spring-animate-icon transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="event_note">event_note</span>
+<span class="sr-only font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest">Schedule</span>
+</a>
+<!-- Inactive: Bookings -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 active:bg-stone-100 dark:active:bg-stone-800 rounded-full transition-all duration-300" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-icon="volunteer_activism">volunteer_activism</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest">Bookings</span>
+</a>
+<!-- Inactive: Profile -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 active:bg-stone-100 dark:active:bg-stone-800 rounded-full transition-all duration-300" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" data-icon="person_2">person_2</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest">Profile</span>
+</a>
+</nav>
+</body></html>

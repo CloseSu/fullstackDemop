@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Sanctuary - Animal Registry</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#c8ecc1",
+                        "inverse-surface": "#31312b",
+                        "tertiary-fixed-dim": "#e7c268",
+                        "primary-container": "#87a982",
+                        "inverse-primary": "#add0a6",
+                        "on-primary-fixed": "#042107",
+                        "background": "#fcf9f0",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#f1eee5",
+                        "surface-container-low": "#f6f3ea",
+                        "primary": "#476644",
+                        "primary-fixed-dim": "#add0a6",
+                        "tertiary": "#765a05",
+                        "on-secondary-fixed": "#341000",
+                        "on-tertiary-fixed-variant": "#5a4400",
+                        "on-primary-container": "#203e20",
+                        "outline-variant": "#c3c8be",
+                        "on-secondary-container": "#783d1d",
+                        "on-tertiary-container": "#463400",
+                        "surface-container-high": "#ebe8df",
+                        "surface-variant": "#e5e2da",
+                        "error": "#ba1a1a",
+                        "on-background": "#1c1c17",
+                        "secondary-container": "#fdab82",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#703718",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdf96",
+                        "surface": "#fcf9f0",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#476644",
+                        "on-surface-variant": "#434840",
+                        "tertiary-container": "#be9c47",
+                        "outline": "#737970",
+                        "surface-dim": "#dddad1",
+                        "secondary-fixed-dim": "#ffb693",
+                        "on-surface": "#1c1c17",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e5e2da",
+                        "inverse-on-surface": "#f4f1e8",
+                        "on-primary-fixed-variant": "#304e2e",
+                        "secondary-fixed": "#ffdbcb",
+                        "on-tertiary-fixed": "#251a00",
+                        "surface-bright": "#fcf9f0",
+                        "secondary": "#8d4e2d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Tonal background for main canvas */
+        body {
+            background-color: theme('colors.background');
+        }
+        /* Diffuse shadow for floating elements */
+        .diffuse-shadow {
+            box-shadow: 0 12px 40px 0 rgba(28, 28, 23, 0.05);
+        }
+        /* Custom scrollbar for cleanliness */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.surface-variant');
+            border-radius: theme('borderRadius.full');
+        }
+    </style>
+</head>
+<body class="flex h-screen font-body text-on-surface antialiased overflow-hidden">
+<!-- SideNavBar Component -->
+<nav class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-surface-container-high flex flex-col py-6 gap-4 z-40 transition-colors">
+<!-- Header -->
+<div class="px-8 pb-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center diffuse-shadow">
+<img alt="Shelter Admin" class="w-full h-full object-cover rounded-full mix-blend-multiply opacity-80" data-alt="close up of a friendly person's face slightly smiling in natural soft light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGpUwtdhbH-vpVSguzjfUkaOnqZeAgL60NYR-mwy6SaW0qocDG4ZH5yhmlH27YBeKNzwsYsI5Z6CDv7kAImrg99BcNJEBSh6e5nCNq6cGuLZiU0ILB9armKFYHRba2WlpvtCdRH0EJStE2MhZMgpavMAs-UJbo_6X8w__-LW5-qlCcbtqlWyb7MS1yQmJZI2gwQBLFHZTOGeE-3rpARJra2iudVN-X0X0Quxt2PZj751wLl_NrNnfTW2fnHLj1IxGZjHvol3Usubc"/>
+</div>
+<div>
+<h1 class="font-headline text-lg font-extrabold text-on-surface tracking-tight">Shelter Admin</h1>
+<p class="font-label text-xs text-on-surface-variant">Editorial Workspace</p>
+</div>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-6 mb-2">
+<button class="w-full bg-primary text-on-primary font-label text-sm font-medium py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-primary/90 transition-all diffuse-shadow relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-[20px]">add</span>
+                New Entry
+            </button>
+</div>
+<!-- Main Navigation Tabs -->
+<div class="flex-1 flex flex-col gap-1 px-2 font-label text-sm font-medium">
+<a class="text-on-surface-variant hover:bg-surface-variant mx-2 rounded-full px-4 py-3 flex items-center gap-3 transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+                Dashboard
+            </a>
+<!-- Active Tab: Animal Registry -->
+<a class="bg-primary-container text-on-primary-container mx-2 rounded-full px-4 py-3 flex items-center gap-3 transition-colors shadow-[0_2px_10px_rgba(32,62,32,0.05)]" href="#">
+<span class="material-symbols-outlined filled text-[20px]">pets</span>
+                Animal Registry
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-variant mx-2 rounded-full px-4 py-3 flex items-center gap-3 transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                Volunteer Schedule
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-variant mx-2 rounded-full px-4 py-3 flex items-center gap-3 transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+                Inventory
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-variant mx-2 rounded-full px-4 py-3 flex items-center gap-3 transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+                Analytics
+            </a>
+</div>
+<!-- Footer Tabs -->
+<div class="flex flex-col gap-1 px-2 mt-auto font-label text-sm font-medium">
+<a class="text-on-surface-variant hover:bg-surface-variant mx-2 rounded-full px-4 py-3 flex items-center gap-3 transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                Settings
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-variant mx-2 rounded-full px-4 py-3 flex items-center gap-3 transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+                Support
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 overflow-y-auto h-full relative scroll-smooth bg-surface pb-24">
+<!-- Asymmetric Background Accent -->
+<div class="absolute top-0 right-0 w-3/4 h-[500px] bg-gradient-to-bl from-surface-container-low to-transparent -z-10 rounded-bl-[100px] opacity-60"></div>
+<div class="max-w-6xl mx-auto px-12 pt-16">
+<!-- Page Header (Negative Space) -->
+<div class="flex justify-between items-end mb-12">
+<div>
+<div class="flex items-center gap-2 text-on-surface-variant text-sm font-label mb-4 tracking-wide">
+<span class="hover:text-primary cursor-pointer transition-colors">Animal Registry</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-medium">Profile Management</span>
+</div>
+<div class="flex items-center gap-4">
+<h2 class="font-headline text-[3.5rem] leading-[1.1] tracking-tight font-light text-on-surface">Bella</h2>
+<span class="bg-secondary-container text-on-secondary-container text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mt-2">Available</span>
+</div>
+<p class="font-body text-on-surface-variant mt-2 text-lg">Intake #49281 • Needs Review</p>
+</div>
+<div class="flex gap-4 mb-2">
+<button class="px-6 py-3 rounded-full font-label text-sm font-medium text-on-surface-variant hover:bg-surface-container-high transition-colors">
+                        Discard Draft
+                    </button>
+<button class="px-8 py-3 rounded-full font-label text-sm font-medium bg-secondary text-on-secondary hover:bg-secondary/90 transition-colors diffuse-shadow">
+                        Save Profile
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Identity & Characteristics -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<!-- Photo Upload Area (Glassmorphic over solid structure) -->
+<div class="bg-surface-container-low rounded-xl p-2 relative overflow-hidden group cursor-pointer transition-all hover:bg-surface-container">
+<!-- Simulated current photo -->
+<div class="w-full h-80 rounded-[14px] overflow-hidden relative">
+<img alt="Current animal photo" class="w-full h-full object-cover group-hover:scale-105 group-hover:opacity-60 transition-all duration-500" data-alt="portrait of a calm golden retriever dog looking slightly off camera with soft studio lighting against a plain neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQr51BORQX5sMWbyx-MuodUbWpWpNiFbvln3PjAkBxlaMfFHIQjo8BY2b-VFfpre6oALK0KzndO90oHlRO2ZTzSeI-nDUpndViZIPQwf_CKr14ZYDoYyG2Xf09kdgQ3kZUCzfaPx7YWomYcwYEdTA02txOsSPjS-sqbRYKlrA3mqYK__OX_JGwbsnFnEHhe-1RZWzxJryKb4yBIyLUD6eFYZsiF0JEekiOgJwXeupGdvL6XKCLxUyD8LXCmnSXVPjkfjCvcKXok0s"/>
+<!-- Upload Overlay -->
+<div class="absolute inset-0 bg-surface/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center transition-all duration-300">
+<div class="w-16 h-16 bg-surface-container-lowest rounded-full flex items-center justify-center mb-3 diffuse-shadow">
+<span class="material-symbols-outlined text-primary text-[28px]">photo_camera</span>
+</div>
+<span class="font-label font-medium text-on-surface">Update Portrait</span>
+<span class="font-label text-xs text-on-surface-variant mt-1">High-res JPEG or PNG</span>
+</div>
+</div>
+</div>
+<!-- Basic Identity Form -->
+<div class="bg-surface-container-lowest rounded-xl p-8 diffuse-shadow">
+<h3 class="font-headline text-xl text-on-surface mb-6 tracking-tight">Identity Details</h3>
+<div class="space-y-5">
+<div>
+<label class="block font-label text-sm text-on-surface-variant mb-2 ml-1">Given Name</label>
+<input class="w-full bg-surface-container-highest border-0 text-on-surface rounded-DEFAULT px-4 py-3 font-body focus:ring-1 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all" type="text" value="Bella"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label text-sm text-on-surface-variant mb-2 ml-1">Species</label>
+<select class="w-full bg-surface-container-highest border-0 text-on-surface rounded-DEFAULT px-4 py-3 font-body focus:ring-1 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all appearance-none">
+<option selected="">Canine</option>
+<option>Feline</option>
+<option>Other</option>
+</select>
+</div>
+<div>
+<label class="block font-label text-sm text-on-surface-variant mb-2 ml-1">Primary Breed</label>
+<input class="w-full bg-surface-container-highest border-0 text-on-surface rounded-DEFAULT px-4 py-3 font-body focus:ring-1 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all" type="text" value="Golden Retriever Mix"/>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div>
+<label class="block font-label text-sm text-on-surface-variant mb-2 ml-1">Est. Age</label>
+<input class="w-full bg-surface-container-highest border-0 text-on-surface rounded-DEFAULT px-4 py-3 font-body focus:ring-1 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all text-center" type="text" value="3 Years"/>
+</div>
+<div>
+<label class="block font-label text-sm text-on-surface-variant mb-2 ml-1">Weight</label>
+<input class="w-full bg-surface-container-highest border-0 text-on-surface rounded-DEFAULT px-4 py-3 font-body focus:ring-1 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all text-center" type="text" value="45 lbs"/>
+</div>
+<div>
+<label class="block font-label text-sm text-on-surface-variant mb-2 ml-1">Sex</label>
+<select class="w-full bg-surface-container-highest border-0 text-on-surface rounded-DEFAULT px-4 py-3 font-body focus:ring-1 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all appearance-none text-center">
+<option selected="">F (S)</option>
+<option>M (N)</option>
+<option>Unknown</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<!-- Personality Tags (Soft UI) -->
+<div class="bg-surface-container-low rounded-xl p-8">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline text-xl text-on-surface tracking-tight">Personality &amp; Traits</h3>
+<button class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<!-- Active Tag -->
+<div class="bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label text-sm flex items-center gap-2 cursor-pointer hover:opacity-90">
+                                Friendly
+                                <span class="material-symbols-outlined text-[14px]">close</span>
+</div>
+<div class="bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label text-sm flex items-center gap-2 cursor-pointer hover:opacity-90">
+                                Active
+                            </div>
+<div class="bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label text-sm flex items-center gap-2 cursor-pointer hover:opacity-90">
+                                Good with Kids
+                            </div>
+<!-- Inactive/Add Tag style -->
+<div class="border border-dashed border-outline-variant/50 text-on-surface-variant px-4 py-2 rounded-full font-label text-sm flex items-center gap-2 cursor-pointer hover:bg-surface-container-highest transition-colors">
+                                Needs Training
+                            </div>
+</div>
+</div>
+</div>
+<!-- Right Column: Medical & Operations -->
+<div class="lg:col-span-7 flex flex-col gap-8">
+<!-- Daily Notes (Editorial Text Area) -->
+<div class="bg-surface-container-lowest rounded-lg p-8 relative overflow-hidden diffuse-shadow">
+<!-- Subtle background texture -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-[60px] -z-0"></div>
+<div class="flex justify-between items-start mb-6 relative z-10">
+<div>
+<h3 class="font-headline text-xl text-on-surface tracking-tight">Daily Observations</h3>
+<p class="font-body text-sm text-on-surface-variant mt-1">Staff notes and behavioral logs.</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant font-light text-[28px]">edit_note</span>
+</div>
+<textarea class="w-full bg-surface-container-highest/50 border-0 text-on-surface rounded-DEFAULT px-5 py-4 font-body leading-relaxed focus:ring-1 focus:ring-primary/30 focus:bg-surface-container-lowest transition-all resize-none relative z-10" placeholder="Enter observations here... Bella was energetic during her morning walk. Showed interest in toys but preferred human interaction." rows="6"></textarea>
+<div class="flex justify-end mt-4 relative z-10">
+<button class="text-sm font-label text-primary hover:text-primary-fixed-dim font-medium transition-colors">
+                                View Past Notes
+                            </button>
+</div>
+</div>
+<!-- Health Record Timeline (Tonal Layering, No hard lines) -->
+<div class="bg-surface-container-low rounded-xl p-8">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline text-xl text-on-surface tracking-tight">Health Registry</h3>
+<button class="flex items-center gap-2 text-sm font-label text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">medical_services</span>
+                                Add Record
+                            </button>
+</div>
+<!-- Timeline Structure -->
+<div class="relative ml-3 border-l-2 border-surface-container-highest space-y-8 pb-4">
+<!-- Timeline Item 1 -->
+<div class="relative pl-8">
+<div class="absolute w-4 h-4 bg-background border-2 border-primary rounded-full -left-[9px] top-1"></div>
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-label font-bold text-on-surface">Annual Vaccination Check</h4>
+<span class="font-label text-xs text-on-surface-variant">Oct 12, 2023</span>
+</div>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">Administered Rabies, DHPP, and Bordetella boosters. General health appears excellent. Weight stable.</p>
+<div class="mt-3 flex gap-2">
+<span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider bg-surface text-on-surface-variant px-2 py-1 rounded">Dr. Sarah Jenkins</span>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-8">
+<div class="absolute w-4 h-4 bg-background border-2 border-outline-variant rounded-full -left-[9px] top-1"></div>
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-label font-bold text-on-surface">Intake Evaluation</h4>
+<span class="font-label text-xs text-on-surface-variant">Sep 05, 2023</span>
+</div>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">Initial assessment upon arrival. Mild malnourishment observed. Prescribed high-calorie diet and scheduled for spay evaluation.</p>
+</div>
+<!-- Timeline Item 3 (Older/Dimmed) -->
+<div class="relative pl-8 opacity-70">
+<div class="absolute w-4 h-4 bg-surface-container-highest rounded-full -left-[9px] top-1"></div>
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-label font-medium text-on-surface-variant">Microchip Registered</h4>
+<span class="font-label text-xs text-on-surface-variant">Sep 05, 2023</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

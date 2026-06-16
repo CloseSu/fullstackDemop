@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Sanctuary Editorial - Donation &amp; Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#c8ecc1",
+                        "inverse-surface": "#31312b",
+                        "tertiary-fixed-dim": "#e7c268",
+                        "primary-container": "#87a982",
+                        "inverse-primary": "#add0a6",
+                        "on-primary-fixed": "#042107",
+                        "background": "#fcf9f0",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#f1eee5",
+                        "surface-container-low": "#f6f3ea",
+                        "primary": "#476644",
+                        "primary-fixed-dim": "#add0a6",
+                        "tertiary": "#765a05",
+                        "on-secondary-fixed": "#341000",
+                        "on-tertiary-fixed-variant": "#5a4400",
+                        "on-primary-container": "#203e20",
+                        "outline-variant": "#c3c8be",
+                        "on-secondary-container": "#783d1d",
+                        "on-tertiary-container": "#463400",
+                        "surface-container-high": "#ebe8df",
+                        "surface-variant": "#e5e2da",
+                        "error": "#ba1a1a",
+                        "on-background": "#1c1c17",
+                        "secondary-container": "#fdab82",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#703718",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdf96",
+                        "surface": "#fcf9f0",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#476644",
+                        "on-surface-variant": "#434840",
+                        "tertiary-container": "#be9c47",
+                        "outline": "#737970",
+                        "surface-dim": "#dddad1",
+                        "secondary-fixed-dim": "#ffb693",
+                        "on-surface": "#1c1c17",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e5e2da",
+                        "inverse-on-surface": "#f4f1e8",
+                        "on-primary-fixed-variant": "#304e2e",
+                        "secondary-fixed": "#ffdbcb",
+                        "on-tertiary-fixed": "#251a00",
+                        "surface-bright": "#fcf9f0",
+                        "secondary": "#8d4e2d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #fcf9f0; color: #1c1c17; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-stone-50/80 dark:bg-stone-900/80 backdrop-blur-xl bg-stone-100 dark:bg-stone-800 transition-colors shadow-sm shadow-emerald-900/5 font-['Plus_Jakarta_Sans'] tracking-tight hidden md:block">
+<div class="flex justify-between items-center px-8 py-4 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<div class="text-2xl font-bold italic text-emerald-900 dark:text-emerald-200">The Sanctuary</div>
+<nav class="flex items-center gap-6">
+<a class="text-stone-600 dark:text-stone-400 hover:text-emerald-800 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 transition-all px-3 py-2 rounded-lg" href="#">Animals</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-emerald-800 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 transition-all px-3 py-2 rounded-lg" href="#">Marketplace</a>
+<a class="text-emerald-700 dark:text-emerald-300 font-semibold border-b-2 border-emerald-700 px-3 py-2" href="#">Our Mission</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-semibold hover:bg-primary/90 transition-colors opacity-80 scale-95 transition-transform hover:opacity-100 hover:scale-100">Donate Now</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="close up portrait of young woman with natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEb0AXOjtiOyrGykOmYbA_6jMrkLSvJ8bCLE64bY7L52s_a2GoekVZCGkqws3UeFs5dcev0As37rJ6qFvdwiJZlI9ZRGP8gLfTdxh8MdN66GusTxDkGgzvBSFjVZscCgNaCrxEAlZD6KwIwsjR5YxC6wP2YSUwoI7FLnQsf3ZA9pH5GeBqNdJw1scfLlPcFSZskdJvnrYG6MqIaM8CFBxikq1o4rz5BSTwLfidJjy-1hRsMRQBSo9tUCn8LXsMCbU0zN23KbOrDhI"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-24 px-4 md:px-12 max-w-screen-2xl mx-auto flex flex-col gap-24">
+<!-- Hero Section: Stories & Quick Donate -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left: Stories & Projects (Organic Asymmetry) -->
+<div class="lg:col-span-8 flex flex-col gap-12">
+<div class="flex flex-col gap-6">
+<h1 class="font-headline text-5xl md:text-6xl font-extrabold tracking-tight text-on-background leading-[1.1] max-w-2xl">
+                        Hope requires action. <br/><span class="text-primary">Be their sanctuary.</span>
+</h1>
+<p class="text-lg text-on-surface-variant max-w-xl leading-relaxed">
+                        Your contributions don't just fill bowls; they heal wounds, provide warmth, and rewrite the stories of lives that were once forgotten.
+                    </p>
+</div>
+<!-- Featured Story Impact Card -->
+<div class="relative w-full rounded-[2rem] overflow-hidden bg-surface-container-low min-h-[400px] flex items-end p-6 md:p-10 -ml-4 md:ml-0 shadow-[0_12px_40px_rgba(28,28,23,0.05)]">
+<img alt="Featured Animal" class="absolute inset-0 w-full h-full object-cover" data-alt="close up of a rescue dog looking soulfully into the camera with warm golden hour lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABc8fwyctkqWjRvPbd_LCvmWBk7ve0A8mnHK2BDeBcAKDpTOs7wj32stFVPdzJiDAyZNNQFwN9B6uCPSgPSz-cFHarpREwJygOaR1EJnGYtlP1xVfNJi-Y_rS9l-uRYKL6gLtqj-1mVjvm9hHocqjr4cWOL8jx11nPW63p3HuORXd2dabhx4P5eobdicQAtwmPz5B1VYdg6b6TmENmzu8eWk5WR49va94sg-CCx8lnrw7bQ4VdcAtBLDfiJAjYr7C4eYmBLghShm0"/>
+<!-- Glassmorphic Impact Content -->
+<div class="relative z-10 w-full max-w-lg bg-surface/80 backdrop-blur-xl p-8 rounded-[1.5rem] border border-outline-variant/15">
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-secondary-container text-on-secondary-container text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Urgent Care</span>
+<span class="text-sm font-medium text-on-surface-variant">Barnaby's Journey</span>
+</div>
+<h2 class="font-headline text-2xl font-bold mb-3">Rebuilding a gentle giant</h2>
+<p class="text-on-surface-variant mb-6 leading-relaxed">Found abandoned in the winter cold, Barnaby needs specialized orthopedic surgery to walk without pain again.</p>
+<div class="space-y-2">
+<div class="flex justify-between text-sm font-semibold">
+<span class="text-primary">Medical Fund Progress</span>
+<span>$4,200 / $6,000</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 70%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Progress Cards (Bento style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-low p-8 rounded-[2rem] hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined" data-icon="ac_unit" data-weight="fill" style="font-variation-settings: 'FILL' 1;">ac_unit</span>
+</div>
+<h3 class="font-headline text-xl font-bold mb-2">Winter Warmth Project</h3>
+<p class="text-on-surface-variant text-sm mb-6">Insulating the outdoor pens for the coming freeze.</p>
+<div class="space-y-2">
+<div class="flex justify-between text-sm font-medium">
+<span>$12k raised</span>
+<span class="text-secondary font-bold">Goal: $15k</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 80%"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-[2rem] hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 bg-tertiary-container text-on-tertiary-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined" data-icon="medical_services" data-weight="fill" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<h3 class="font-headline text-xl font-bold mb-2">Emergency Medical</h3>
+<p class="text-on-surface-variant text-sm mb-6">Critical care fund for new arrivals needing immediate attention.</p>
+<div class="space-y-2">
+<div class="flex justify-between text-sm font-medium">
+<span>$2k available</span>
+<span class="text-tertiary font-bold">Goal: $10k</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-tertiary h-2 rounded-full" style="width: 20%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Quick Donation Form (Floating Card) -->
+<div class="lg:col-span-4 sticky top-32">
+<div class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-[0_12px_40px_rgba(28,28,23,0.05)] border border-outline-variant/15 flex flex-col gap-8">
+<div>
+<h3 class="font-headline text-2xl font-bold mb-2">Make an Impact</h3>
+<p class="text-on-surface-variant text-sm">Select an amount or enter your own.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="py-4 rounded-xl border border-outline-variant/30 text-lg font-semibold text-on-surface hover:border-primary hover:bg-surface-container-low transition-colors">$100</button>
+<button class="py-4 rounded-xl border border-outline-variant/30 text-lg font-semibold text-on-surface hover:border-primary hover:bg-surface-container-low transition-colors">$250</button>
+<button class="py-4 rounded-xl border-2 border-primary bg-primary/5 text-lg font-bold text-primary transition-colors">$500</button>
+<button class="py-4 rounded-xl border border-outline-variant/30 text-lg font-semibold text-on-surface hover:border-primary hover:bg-surface-container-low transition-colors">$1000</button>
+</div>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-medium">$</span>
+<input class="w-full bg-surface-container-highest border-0 rounded-xl py-4 pl-8 pr-4 text-on-surface focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-all" placeholder="Custom Amount" type="text"/>
+</div>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary w-5 h-5 bg-surface-container-highest border-0" name="donation_type" type="radio"/>
+<span class="text-on-surface font-medium">One-time donation</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="text-primary focus:ring-primary w-5 h-5 bg-surface-container-highest border-0" name="donation_type" type="radio"/>
+<span class="text-on-surface font-medium">Monthly recurring</span>
+</label>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-full font-bold text-lg hover:bg-primary/90 transition-colors relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent"></div>
+<span class="relative z-10 flex items-center justify-center gap-2">
+                            Donate Now
+                            <span class="material-symbols-outlined text-sm" data-icon="favorite" data-weight="fill" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</span>
+</button>
+<p class="text-xs text-center text-on-surface-variant">Secure processing. Tax-deductible receipt provided.</p>
+</div>
+</div>
+</section>
+<!-- Internal Marketplace -->
+<section class="flex flex-col gap-10 pt-12">
+<div class="flex flex-col md:flex-row justify-between items-end gap-6">
+<div>
+<h2 class="font-headline text-4xl font-extrabold mb-4">Sanctuary Wishlist</h2>
+<p class="text-lg text-on-surface-variant max-w-2xl">Fulfill specific needs by purchasing items directly for our residents. We update this list weekly based on current inventory.</p>
+</div>
+<button class="text-primary font-bold flex items-center gap-2 hover:bg-primary/5 px-6 py-3 rounded-full transition-colors border border-primary/20">
+                    View All Supplies
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Marketplace Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Supply Item 1 -->
+<div class="bg-surface-container-lowest rounded-[1rem] p-6 shadow-[0_4px_20px_rgba(28,28,23,0.03)] flex flex-col gap-6 relative overflow-hidden group">
+<div class="w-full aspect-square rounded-[1rem] bg-surface-container overflow-hidden relative">
+<img alt="Dog Food" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="premium dog food kibble in a white ceramic bowl on a wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAazDrwOzmBzkrb86sxGW369uaAdyMqnlSouDfswqQx4cBh17VqPRvwvFvIUJysnwYxPfpcZxJ85dXqGEC6FdX6cwkhWbTE8x4PlVgCmVDAAq82dY5n40RFLWCwxHMKd_kDUtgraORZcX6NXhwU0zVGMW7XbFfVZaeynMJbayuri2Om36cuCQKpSK-TCGTJK61dYuGNaUYvJ1J_EOGnSn164PuPSBfYI0l07ZZ7f_BMU8Nl6NAtxhiFAk-3cEPPeO25xT8ql_WJ_Oc"/>
+<div class="absolute top-3 left-3 bg-error-container text-on-error-container text-xs font-bold px-2 py-1 rounded-md">High Priority</div>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<h3 class="font-headline font-bold text-lg">Premium Puppy Kibble</h3>
+<p class="text-sm text-on-surface-variant">Essential for our spring arrivals.</p>
+<div class="mt-auto pt-4 flex flex-col gap-3">
+<div class="flex justify-between text-xs text-on-surface-variant">
+<span>Stock: 12 bags</span>
+<span>Target: 50 bags</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-error h-1.5 rounded-full" style="width: 24%"></div>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="font-bold text-lg text-secondary">$45 <span class="text-sm font-normal text-on-surface-variant">/bag</span></span>
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Supply Item 2 -->
+<div class="bg-surface-container-lowest rounded-[1rem] p-6 shadow-[0_4px_20px_rgba(28,28,23,0.03)] flex flex-col gap-6 relative overflow-hidden group">
+<div class="w-full aspect-square rounded-[1rem] bg-surface-container overflow-hidden relative">
+<img alt="Blankets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="stack of soft folded fleece blankets in earth tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN3dxP2O2etEXAS6iLTjwJZA9TDlN1gq0sFGmZLYnxbv4KR5ilFU01zFIYlfgG5zb0cJeHFIy56-LHuDQET5QXR2y48wxCXOiFI8NHvJN1u2ZV79HmbLnzw4LaPZQWU0cz1lXqYZenDyjjNTWlAb5ibadCYcqLvUmN73oam4bn0DiTGjsaLaAbICr-2UsSq6mlY0muTbTnHI1FPkyLnAtITo0XckdPdPxSeFAdkshFarNOVGWvpR5wLd8JA1jBDLTtOYLo6FCUSE0"/>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<h3 class="font-headline font-bold text-lg">Fleece Blankets</h3>
+<p class="text-sm text-on-surface-variant">Providing warmth in recovery areas.</p>
+<div class="mt-auto pt-4 flex flex-col gap-3">
+<div class="flex justify-between text-xs text-on-surface-variant">
+<span>Stock: 80 pcs</span>
+<span>Target: 100 pcs</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-primary-container h-1.5 rounded-full" style="width: 80%"></div>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="font-bold text-lg text-secondary">$15 <span class="text-sm font-normal text-on-surface-variant">/ea</span></span>
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Supply Item 3 -->
+<div class="bg-surface-container-lowest rounded-[1rem] p-6 shadow-[0_4px_20px_rgba(28,28,23,0.03)] flex flex-col gap-6 relative overflow-hidden group">
+<div class="w-full aspect-square rounded-[1rem] bg-surface-container overflow-hidden relative">
+<img alt="Cat Litter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="box of natural pine cat litter on a clean floor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgjBvENbLdUaRn1TzEzvY0wZNRqW34yy7gyHvKNL7TwPW3tqJvdOEL3o89_TRaf7Gfgtio9jkDWF-30KsNyVW6tK7EDKAeTuHMrY-oIxphFjisY09RqTEKaWzfQTIsZw6jzhVBPlQxMlcedCUcDXerH__gtF83qw8OufZiuM-a5-qIEPRGXEPxgbZm5L1JFfDVAqLmYCU6X6F0ohIhGiUBzsuwgnmIuhHzLrs9DJ9289aeU4nG5mYVfvsBfdSYK7uiGKFwZqUVED8"/>
+<div class="absolute top-3 left-3 bg-tertiary-container text-on-tertiary-container text-xs font-bold px-2 py-1 rounded-md">Running Low</div>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<h3 class="font-headline font-bold text-lg">Natural Pine Litter</h3>
+<p class="text-sm text-on-surface-variant">Eco-friendly option for the cattery.</p>
+<div class="mt-auto pt-4 flex flex-col gap-3">
+<div class="flex justify-between text-xs text-on-surface-variant">
+<span>Stock: 15 boxes</span>
+<span>Target: 40 boxes</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-tertiary h-1.5 rounded-full" style="width: 37%"></div>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="font-bold text-lg text-secondary">$22 <span class="text-sm font-normal text-on-surface-variant">/box</span></span>
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Supply Item 4 -->
+<div class="bg-surface-container-lowest rounded-[1rem] p-6 shadow-[0_4px_20px_rgba(28,28,23,0.03)] flex flex-col gap-6 relative overflow-hidden group">
+<div class="w-full aspect-square rounded-[1rem] bg-surface-container overflow-hidden relative">
+<img alt="Chew Toys" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="colorful durable rubber chew toys for dogs scattered on grass" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkvoYiWneBt2fEvczNU9GrA3GshBuHFBQ69e9Y4cjzgNhFHE78NmknDrePnrCPfX3fi3QF81KN5SEEEsi16Tleo4DoCbKjQCdvb2duK8FRQRbnaAD_Lwj03XflWPULW1zjFrU_FccHIM9AHUsA78Pqw3uY8CWOcNNn-KKa27zizHPIWrcv-2G4Vsjk2FlDwA5FcnRhrGO_iAE1tosD-Cjul81WGPdn6t9X16r9XS5nd25wejbUV-qB3vphyfblhLTKKuEGhWOYEY0"/>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<h3 class="font-headline font-bold text-lg">Durable Chew Toys</h3>
+<p class="text-sm text-on-surface-variant">Enrichment for high-energy rescues.</p>
+<div class="mt-auto pt-4 flex flex-col gap-3">
+<div class="flex justify-between text-xs text-on-surface-variant">
+<span>Stock: 45 pcs</span>
+<span>Target: 60 pcs</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-primary-container h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="font-bold text-lg text-secondary">$12 <span class="text-sm font-normal text-on-surface-variant">/ea</span></span>
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-stone-100 dark:bg-stone-950 text-emerald-900 dark:text-emerald-100 font-['Manrope'] text-xs leading-relaxed w-full pt-16 pb-8 px-12 tonal break using surface-dim flat fade-in transition-opacity">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 w-full max-w-screen-2xl mx-auto">
+<div class="flex flex-col gap-4">
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-emerald-800 text-lg">The Sanctuary</span>
+<p class="text-stone-500 dark:text-stone-400 max-w-xs">A curated digital home for vulnerable lives. Rethinking rescue through design and empathy.</p>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-bold text-sm mb-2">Connect</h4>
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors" href="#">Instagram</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors" href="#">Twitter</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors" href="#">Facebook</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-bold text-sm mb-2">Resources</h4>
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors" href="#">Privacy Policy</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors" href="#">Adoption Terms</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors" href="#">Contact Us</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors" href="#">Press Kit</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-bold text-sm mb-2">Subscribe</h4>
+<p class="text-stone-500 dark:text-stone-400 mb-2">Join our newsletter for weekly impact updates.</p>
+<div class="flex">
+<input class="bg-surface-container-highest border-0 rounded-l-lg px-3 py-2 text-sm w-full focus:ring-1 focus:ring-primary" placeholder="Email address" type="email"/>
+<button class="bg-primary text-on-primary px-3 py-2 rounded-r-lg hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="w-full max-w-screen-2xl mx-auto mt-16 pt-8 border-t border-surface-dim text-stone-500 dark:text-stone-400 text-center md:text-left">
+            © 2024 The Sanctuary Editorial. Curated Hope.
+        </div>
+</footer>
+</body></html>

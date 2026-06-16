@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Book an Interaction</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed": "#c8ecc1",
+                        "inverse-surface": "#31312b",
+                        "tertiary-fixed-dim": "#e7c268",
+                        "primary-container": "#87a982",
+                        "inverse-primary": "#add0a6",
+                        "on-primary-fixed": "#042107",
+                        "background": "#fcf9f0",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#f1eee5",
+                        "surface-container-low": "#f6f3ea",
+                        "primary": "#476644",
+                        "primary-fixed-dim": "#add0a6",
+                        "tertiary": "#765a05",
+                        "on-secondary-fixed": "#341000",
+                        "on-tertiary-fixed-variant": "#5a4400",
+                        "on-primary-container": "#203e20",
+                        "outline-variant": "#c3c8be",
+                        "on-secondary-container": "#783d1d",
+                        "on-tertiary-container": "#463400",
+                        "surface-container-high": "#ebe8df",
+                        "surface-variant": "#e5e2da",
+                        "error": "#ba1a1a",
+                        "on-background": "#1c1c17",
+                        "secondary-container": "#fdab82",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#703718",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdf96",
+                        "surface": "#fcf9f0",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#476644",
+                        "on-surface-variant": "#434840",
+                        "tertiary-container": "#be9c47",
+                        "outline": "#737970",
+                        "surface-dim": "#dddad1",
+                        "secondary-fixed-dim": "#ffb693",
+                        "on-surface": "#1c1c17",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e5e2da",
+                        "inverse-on-surface": "#f4f1e8",
+                        "on-primary-fixed-variant": "#304e2e",
+                        "secondary-fixed": "#ffdbcb",
+                        "on-tertiary-fixed": "#251a00",
+                        "surface-bright": "#fcf9f0",
+                        "secondary": "#8d4e2d"
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                        lg: "2rem",
+                        xl: "3rem",
+                        full: "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Plus Jakarta Sans", "sans-serif"],
+                        body: ["Manrope", "sans-serif"],
+                        label: ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .glass-panel {
+                @apply bg-surface/80 backdrop-blur-[20px];
+            }
+            .glow-shadow {
+                box-shadow: 0 12px 40px 0 rgba(28, 28, 23, 0.05);
+            }
+            .hero-gradient {
+                @apply bg-gradient-to-br from-primary to-primary-container;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen">
+<!-- Mobile Container -->
+<main class="w-full max-w-md mx-auto pb-32 relative">
+<!-- Header Area -->
+<header class="pt-12 px-6 pb-6">
+<h1 class="font-headline text-4xl font-bold tracking-tight text-on-surface mb-2">Book an<br/>Interaction</h1>
+<p class="font-body text-on-surface-variant text-base leading-relaxed">Spend time with our residents and experience the healing power of connection.</p>
+</header>
+<!-- Step 1: Select Companion -->
+<section class="mb-10">
+<div class="px-6 flex justify-between items-end mb-4">
+<h2 class="font-headline text-xl font-bold text-on-surface">1. Choose Companion</h2>
+<span class="font-label text-sm font-medium text-primary">View all</span>
+</div>
+<!-- Horizontal Scroll Grid -->
+<div class="flex overflow-x-auto gap-4 px-6 pb-6 snap-x snap-mandatory hide-scrollbar" style="scrollbar-width: none;">
+<!-- Animal Card 1 (Selected State) -->
+<div class="snap-start shrink-0 w-[240px] bg-surface-container-lowest rounded-lg p-3 relative glow-shadow border-2 border-primary transition-all cursor-pointer">
+<div class="w-full h-40 rounded-[1.5rem] overflow-hidden mb-4 relative bg-surface-variant">
+<img alt="Dog looking at camera" class="w-full h-full object-cover" data-alt="Close-up of a gentle golden retriever mix outdoors with soft natural lighting and warm earthy tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvmHmKVfZhSY1nYD87u9PnANty5txwylvkz7Nu2C3glgjoW-vz8gvw244FoPijkh66EiFs2BpW_HnijD-4x-9Ym4K8DfTAx-jWa27hQxBSin1RTYLtURImLLcrGIqDDTlrFWIeJJ5grnzFTgnjJA__yfLBH1mZJd6fb0BbF8AMspTGtLMkwjxE_1BO-qlUtUHAV22XkTDXIj8TAFLSMLO6rAg0lINxStUboQ4EY9I7aA0epOrSO27_lKzV2dX7daACc4SdbcNDyPc"/>
+<!-- Impact Tag -->
+<div class="absolute bottom-2 left-2 right-2 glass-panel rounded-full py-1 px-3 flex items-center justify-between">
+<span class="font-label text-xs font-bold text-on-surface">Oliver</span>
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-2 px-1">
+<span class="bg-surface-container-high text-on-surface-variant font-label text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Friendly</span>
+<span class="bg-primary-container/30 text-primary font-label text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Beginner</span>
+</div>
+</div>
+<!-- Animal Card 2 -->
+<div class="snap-start shrink-0 w-[240px] bg-surface-container-low rounded-lg p-3 relative cursor-pointer opacity-80 hover:opacity-100 transition-opacity">
+<div class="w-full h-40 rounded-[1.5rem] overflow-hidden mb-4 relative bg-surface-variant">
+<img alt="Cat looking curious" class="w-full h-full object-cover" data-alt="A calm tabby cat sitting by a window bathed in soft afternoon sunlight with a creamy background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPZ18e55NlLBiRoPTSSZYvPcpVaAicsO0ZiFpZjZ1oXEv7pEGa5SlzHq6Y-vj3qiWjkUNd1GtHei3ZJw2aZ_7uzQpkOmjo4v-GAH7HOHko5kGrfWAZLr8_nBIDd8OjgbrlhQkPEqaCyXTzTPE2f45VWtdpy0nlEURqL6G_KmY6AH16EyN-urtFtFexvQ38mqt4817rJFAr5tnqFIh9PIVdOkxTD90OKrIqWR111B6QZTKuxewnnlHrcNTlhjvuJsg31fXaoV5UkTs"/>
+<div class="absolute bottom-2 left-2 right-2 glass-panel rounded-full py-1 px-3 flex items-center justify-between">
+<span class="font-label text-xs font-bold text-on-surface">Luna</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">favorite</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-2 px-1">
+<span class="bg-surface-container-high text-on-surface-variant font-label text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Calm</span>
+<span class="bg-surface-container-high text-on-surface-variant font-label text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Independent</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Step 2: Time Slot -->
+<section class="px-6 mb-10">
+<h2 class="font-headline text-xl font-bold text-on-surface mb-4">2. Select Time</h2>
+<!-- Dates -->
+<div class="flex gap-3 overflow-x-auto pb-4 hide-scrollbar" style="scrollbar-width: none;">
+<button class="shrink-0 flex flex-col items-center justify-center w-16 h-20 bg-primary text-on-primary rounded-xl glow-shadow">
+<span class="font-label text-xs uppercase tracking-widest font-semibold opacity-80">Thu</span>
+<span class="font-headline text-xl font-bold mt-1">12</span>
+</button>
+<button class="shrink-0 flex flex-col items-center justify-center w-16 h-20 bg-surface-container-low text-on-surface-variant rounded-xl">
+<span class="font-label text-xs uppercase tracking-widest font-semibold">Fri</span>
+<span class="font-headline text-xl font-bold mt-1">13</span>
+</button>
+<button class="shrink-0 flex flex-col items-center justify-center w-16 h-20 bg-surface-container-low text-on-surface-variant rounded-xl">
+<span class="font-label text-xs uppercase tracking-widest font-semibold">Sat</span>
+<span class="font-headline text-xl font-bold mt-1">14</span>
+</button>
+<button class="shrink-0 flex flex-col items-center justify-center w-16 h-20 bg-surface-container-low text-on-surface-variant rounded-xl">
+<span class="font-label text-xs uppercase tracking-widest font-semibold">Sun</span>
+<span class="font-headline text-xl font-bold mt-1">15</span>
+</button>
+</div>
+<!-- Times Grid -->
+<div class="grid grid-cols-3 gap-3 mt-2">
+<button class="py-3 bg-surface-container-low rounded-xl text-on-surface-variant font-label text-sm font-semibold opacity-50 cursor-not-allowed">09:00 AM</button>
+<button class="py-3 bg-surface-container-low rounded-xl text-on-surface-variant font-label text-sm font-semibold hover:bg-surface-container-highest transition-colors">10:30 AM</button>
+<button class="py-3 bg-primary-container text-on-primary-container rounded-xl font-label text-sm font-semibold shadow-inner border border-primary/20">01:00 PM</button>
+<button class="py-3 bg-surface-container-low rounded-xl text-on-surface-variant font-label text-sm font-semibold hover:bg-surface-container-highest transition-colors">02:30 PM</button>
+<button class="py-3 bg-surface-container-low rounded-xl text-on-surface-variant font-label text-sm font-semibold hover:bg-surface-container-highest transition-colors">04:00 PM</button>
+</div>
+</section>
+<!-- Step 3: Safety & Confirm -->
+<section class="px-6 mb-8">
+<div class="bg-surface-container-highest rounded-lg p-5 mb-6 relative overflow-hidden">
+<div class="absolute -right-4 -top-4 text-primary/10">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<label class="flex items-start gap-4 relative z-10 cursor-pointer group">
+<div class="relative flex items-center justify-center mt-1">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-6 h-6 rounded-md bg-surface border-2 border-outline-variant peer-checked:bg-primary peer-checked:border-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[16px] opacity-0 peer-checked:opacity-100 transition-opacity" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<div class="flex-1">
+<h3 class="font-headline text-base font-bold text-on-surface mb-1">Safety Agreement</h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">I agree to follow all staff instructions and adhere to the sanctuary's safe interaction guidelines to ensure a positive experience for both me and the animals.</p>
+</div>
+</label>
+</div>
+<button class="w-full py-4 rounded-full hero-gradient text-on-primary font-headline text-lg font-bold glow-shadow flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span>Confirm Booking</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</section>
+</main>
+<!-- BottomNavBar (from JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 bg-stone-50/90 dark:bg-stone-900/90 backdrop-blur-lg fixed bottom-0 w-full rounded-t-[2rem] px-6 pb-4 pt-2 shadow-[0_-8px_30px_rgb(0,0,0,0.04)] md:hidden">
+<!-- Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 active:bg-stone-100 dark:active:bg-stone-800 rounded-full spring-animate-icon transition-all duration-300" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest">Home</span>
+</a>
+<!-- Schedule (Inactive) -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 active:bg-stone-100 dark:active:bg-stone-800 rounded-full spring-animate-icon transition-all duration-300" href="#">
+<span class="material-symbols-outlined mb-1">event_note</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest">Schedule</span>
+</a>
+<!-- Bookings (Active) -->
+<a class="flex flex-col items-center justify-center bg-emerald-700 text-white rounded-full w-12 h-12 -mt-6 shadow-lg shadow-emerald-700/20 active:bg-stone-100 dark:active:bg-stone-800 rounded-full spring-animate-icon transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+<span class="sr-only font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest">Bookings</span>
+</a>
+<!-- Profile (Inactive) -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 active:bg-stone-100 dark:active:bg-stone-800 rounded-full spring-animate-icon transition-all duration-300" href="#">
+<span class="material-symbols-outlined mb-1">person_2</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest">Profile</span>
+</a>
+</nav>
+</body></html>
