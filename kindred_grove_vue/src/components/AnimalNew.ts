@@ -101,3 +101,5 @@ const AnimalNew = {
         }
     }
 }
+
+export default AnimalNew;

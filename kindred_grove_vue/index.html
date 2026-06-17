@@ -1,128 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="light">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Sanctuary Editorial</title>
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
-    <!-- Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="./style.css">
-    
-    <!-- Vue 3, Vue Router & Vue I18n via CDN -->
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-    <script src="https://unpkg.com/vue-router@4.4.0/dist/vue-router.global.js"></script>
-    <script src="https://unpkg.com/vue-i18n@9.13.1/dist/vue-i18n.global.prod.js"></script>
-</head>
-<body>
-    <div id="app" v-cloak>
-        <!-- Main Layout with Sidebar and Content Area -->
-        <div class="layout-container" v-if="auth.isLoggedIn">
-            <!-- Sidebar Navigation -->
-            <nav class="sidebar" :class="{ 'mobile-open': mobileNavOpen }">
-                <div class="sidebar-header">
-                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd-K7crc1M3aWGYZ_dfAJUJ6hM9x7mE1mply8mD8QPcI9_td2uUculePPgocwO65C5eRfvB3RFvJ2jL5Kg20UQuCueoIsl3_mGpro-HQlo17oARRBEFCdyX46jQDKZI3x3VMxicYaei-gyzJ9w0YWtMyGMtHuHadvuIqiA08eOQ_-N5XAC8CKSzhIWI4P9GeH33s7yDsDzZdZHV-7W5UbW-SakXZwgPc-FCOmTqegebudPGoK6AxZfx-sdg-dfscKWPRCM-ge7PqM" alt="Admin Logo" class="brand-logo">
-                    <div class="brand-text">
-                        <h1>{{ $t('nav.title') }}</h1>
-                        <p>{{ $t('nav.subtitle') }}</p>
-                    </div>
-                </div>
-                
-                <button class="btn-primary btn-new" @click="toggleLocale">
-                    <span class="material-symbols-outlined icon-sm">translate</span> {{ currentLangLabel }}
-                </button>
-
-                <div class="nav-links">
-                    <router-link v-if="['admin', 'staff'].includes(auth.role)" to="/" class="nav-item" active-class="active">
-                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
-                        <span>{{ $t('nav.dashboard') }}</span>
-                    </router-link>
-                    <router-link to="/registry" class="nav-item" active-class="active">
-                        <span class="material-symbols-outlined">pets</span>
-                        <span>{{ $t('nav.registry') }}</span>
-                    </router-link>
-                    <router-link v-if="auth.role !== 'guest'" to="/volunteer" class="nav-item" active-class="active">
-                        <span class="material-symbols-outlined">calendar_today</span>
-                        <span>{{ $t('nav.volunteer') }}</span>
-                    </router-link>
-                    <router-link to="/marketplace" class="nav-item" active-class="active">
-                        <span class="material-symbols-outlined">volunteer_activism</span>
-                        <span>{{ $t('nav.wishlist') }}</span>
-                    </router-link>
-                    <router-link v-if="auth.role !== 'volunteer'" to="/booking" class="nav-item" active-class="active">
-                        <span class="material-symbols-outlined">event_note</span>
-                        <span>{{ $t('nav.bookings') }}</span>
-                    </router-link>
-                </div>
-
-                <div class="nav-footer">
-                    <router-link v-if="auth.role === 'admin'" to="/settings" class="nav-item" active-class="active">
-                        <span class="material-symbols-outlined">settings</span>
-                        <span>{{ $t('nav.settings') }}</span>
-                    </router-link>
-                    <a href="#" @click.prevent="logout" class="nav-item" style="color: var(--tertiary);">
-                        <span class="material-symbols-outlined">logout</span>
-                        <span>{{ $t('nav.logout') }}</span>
-                    </a>
-                </div>
-            </nav>
-
-            <!-- Mobile Top Header -->
-            <header class="mobile-header">
-                <h1>{{ $t('nav.title') }}</h1>
-                <div class="flex items-center gap-2">
-                    <button class="menu-btn" @click="toggleLocale" style="margin-right: 8px;">
-                        <span class="material-symbols-outlined">translate</span>
-                    </button>
-                    <button class="menu-btn" @click="mobileNavOpen = !mobileNavOpen">
-                        <span class="material-symbols-outlined">{{ mobileNavOpen ? 'close' : 'menu' }}</span>
-                    </button>
-                </div>
-            </header>
-
-            <!-- Main Content Area -->
-            <main class="main-content" @click="mobileNavOpen = false">
-                <router-view></router-view>
-            </main>
-
-            <!-- Mobile Bottom Nav bar -->
-            <nav class="mobile-bottom-nav">
-                <router-link v-if="['admin', 'staff'].includes(auth.role)" to="/" class="mobile-nav-item" :class="{ 'active-floating': $route.path === '/' }">
-                    <span class="material-symbols-outlined" :style="$route.path === '/' ? `font-variation-settings: 'FILL' 1;` : ''">dashboard</span>
-                </router-link>
-                <router-link to="/registry" class="mobile-nav-item">
-                    <span class="material-symbols-outlined">pets</span>
-                </router-link>
-                <router-link v-if="auth.role !== 'guest'" to="/volunteer" class="mobile-nav-item">
-                    <span class="material-symbols-outlined">event_note</span>
-                </router-link>
-                <router-link to="/marketplace" class="mobile-nav-item">
-                    <span class="material-symbols-outlined">volunteer_activism</span>
-                </router-link>
-            </nav>
-        </div>
-
-        <!-- Login Logic specific view -->
-        <div v-else>
-            <router-view></router-view>
-        </div>
-    </div>
-
-    <!-- Application Scripts -->
-    <script src="./components/Login.js"></script>
-    <script src="./components/AdminDashboard.js"></script>
-    <script src="./components/AnimalRegistry.js"></script>
-    <script src="./components/AnimalNew.js"></script>
-    <script src="./components/AnimalDetails.js"></script>
-    <script src="./components/VolunteerPortal.js"></script>
-    <script src="./components/DonationMarketplace.js"></script>
-    <script src="./components/InteractionBooking.js"></script>
-    <script src="./components/SystemSettings.js"></script>
-    <script src="./app.js"></script>
-</body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Manrope:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

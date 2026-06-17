@@ -295,3 +295,5 @@ const DonationMarketplace = {
         }
     }
 };
+
+export default DonationMarketplace;

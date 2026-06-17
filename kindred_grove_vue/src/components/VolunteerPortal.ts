@@ -322,8 +322,8 @@ const VolunteerPortal = {
             if ([2, 5, 8, 12, 18, 20].includes(day)) return 'medium';
             return 'full';
         },
-        getDayStyle(day) {
-            let base = { backgroundColor: 'var(--surface)' };
+        getDayStyle(day): Record<string, string> {
+            const base: Record<string, string> = { backgroundColor: 'var(--surface)' };
             if (this.hoverDay === day) {
                 base.backgroundColor = 'var(--surface-container-highest)';
             }
@@ -424,3 +424,5 @@ const VolunteerPortal = {
         }
     }
 };
+
+export default VolunteerPortal;

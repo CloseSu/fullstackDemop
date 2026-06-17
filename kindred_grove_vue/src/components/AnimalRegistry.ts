@@ -86,3 +86,5 @@ const AnimalRegistry = {
         }
     }
 };
+
+export default AnimalRegistry;

@@ -201,3 +201,5 @@ const InteractionBooking = {
         }
     }
 };
+
+export default InteractionBooking;

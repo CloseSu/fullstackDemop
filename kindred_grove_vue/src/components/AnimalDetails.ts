@@ -155,3 +155,5 @@ const AnimalDetails = {
         }
     }
 }
+
+export default AnimalDetails;

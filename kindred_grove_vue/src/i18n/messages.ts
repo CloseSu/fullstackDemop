@@ -1,49 +1,4 @@
-// Component stubs (implemented in other files)
-// AdminDashboard, AnimalRegistry, AnimalDetails, AnimalNew, VolunteerPortal, DonationMarketplace, InteractionBooking, Login, SystemSettings
-
-// Global Auth Store
-const authStore = Vue.reactive({
-    isLoggedIn: false,
-    username: '',
-    role: '' // 'admin', 'staff', 'volunteer', or 'guest'
-});
-
-const routes = [
-    { path: '/login', component: Login, meta: { public: true } },
-    { path: '/', component: AdminDashboard, meta: { roles: ['admin', 'staff'] } },
-    { path: '/registry', component: AnimalRegistry, meta: { roles: ['admin', 'staff', 'volunteer', 'guest'] } },
-    { path: '/registry/new', component: AnimalNew, meta: { roles: ['admin'] } },
-    { path: '/registry/:id', component: AnimalDetails, meta: { roles: ['admin', 'staff', 'volunteer', 'guest'] } },
-    { path: '/volunteer', component: VolunteerPortal, meta: { roles: ['admin', 'staff', 'volunteer'] } },
-    { path: '/marketplace', component: DonationMarketplace, meta: { roles: ['admin', 'staff', 'volunteer', 'guest'] } },
-    { path: '/booking', component: InteractionBooking, meta: { roles: ['admin', 'staff', 'guest'] } },
-    { path: '/settings', component: SystemSettings, meta: { roles: ['admin'] } },
-]
-
-const router = VueRouter.createRouter({
-    history: VueRouter.createWebHashHistory(),
-    routes,
-})
-
-// Route Guards
-router.beforeEach((to, from, next) => {
-    if (!to.meta.public && !authStore.isLoggedIn) {
-        // Redirect to login if trying to access secured route while logged out
-        return next('/login');
-    }
-    if (to.path === '/login' && authStore.isLoggedIn) {
-        // Redirect if already logged in
-        return next(['admin', 'staff'].includes(authStore.role) ? '/' : '/registry');
-    }
-    if (to.meta.roles && !to.meta.roles.includes(authStore.role)) {
-        // Redirect if user doesn't have the right role
-        return next('/registry');
-    }
-    next();
-});
-
-// i18n configurations
-const messages = {
+export const messages = {
     en: {
         login: {
             welcome: 'Welcome Back',
@@ -147,7 +102,6 @@ const messages = {
             unfilledWarning: 'There are still some empty slots this week.',
             confirm: 'Confirm',
             cancel: 'Cancel',
-            applicantName: 'Applicant',
             applicantName: 'Applicant',
             approve: 'Approve',
             reject: 'Reject',
@@ -359,7 +313,6 @@ const messages = {
             confirm: '確認發布',
             cancel: '取消',
             applicantName: '報名者',
-            applicantName: '報名者',
             approve: '核准',
             reject: '婉拒',
             successPublished: '班表已成功對外發布推播。',
@@ -467,55 +420,3 @@ const messages = {
         }
     }
 };
-
-const i18n = VueI18n.createI18n({
-    locale: 'en', // set locale
-    fallbackLocale: 'en',
-    messages,
-});
-
-const app = Vue.createApp({
-    data() {
-        return {
-            mobileNavOpen: false,
-            auth: authStore
-        }
-    },
-    computed: {
-        currentLangLabel() {
-            return this.$i18n.locale === 'en' ? '中文' : 'EN';
-        }
-    },
-    methods: {
-        toggleLocale() {
-            this.$i18n.locale = this.$i18n.locale === 'en' ? 'zh-TW' : 'en';
-        },
-        login(username) {
-            this.auth.isLoggedIn = true;
-            this.auth.username = username;
-            this.auth.role = username; 
-            this.$router.push(['admin', 'staff'].includes(this.auth.role) ? '/' : '/registry');
-        },
-        logout() {
-            this.auth.isLoggedIn = false;
-            this.auth.username = '';
-            this.auth.role = '';
-            this.$router.push('/login');
-        }
-    },
-    watch: {
-        $route(to, from) {
-            // Close mobile nav on route change
-            this.mobileNavOpen = false;
-            // Scroll to top on route change
-            window.scrollTo(0, 0);
-        }
-    }
-});
-
-// Expose global auth variable to components
-app.config.globalProperties.$auth = authStore;
-
-app.use(i18n);
-app.use(router);
-app.mount('#app');

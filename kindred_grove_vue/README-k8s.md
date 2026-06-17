@@ -1,6 +1,21 @@
 # Local Kubernetes Deployment
 
-This frontend is a static Vue app served by Nginx. It does not need a Node build step.
+This frontend is a Vue 3 + Vite + TypeScript app. The Docker image builds the Vite `dist/` output with Node, then serves the static files with Nginx.
+
+## Local Development
+
+From `kindred_grove_vue`:
+
+```bash
+npm install
+npm run dev
+```
+
+For a production build:
+
+```bash
+npm run build
+```
 
 ## Deploy
 
