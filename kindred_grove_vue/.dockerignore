@@ -1,0 +1,6 @@
+.git
+.DS_Store
+Dockerfile
+k8s/
+scripts/
+README-k8s.md
